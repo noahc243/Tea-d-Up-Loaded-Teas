@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tea'd Up Loaded Tea</title>
+  <style>
+    :root {
+      --pink: #ff2f6d;
+      --purple: #4b20c9;
+      --deep-purple: #3f148f;
+      --bg: #fff8fb;
+      --card: #ffffff;
+      --line: #f6c9d7;
+      --text: #231f2a;
+      --muted: #6b6673;
+      --shadow: 0 12px 30px rgba(63, 20, 143, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #fffafd 0%, #ffffff 100%);
+    }
+    a { color: inherit; }
+    .site-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 14px 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #f1dbe4;
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 0.9;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .brand .top {
+      font-size: 1.7rem;
+      color: var(--pink);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+    }
+
+    .brand .bottom {
+      font-size: 0.95rem;
+      color: var(--purple);
+      letter-spacing: 2.7px;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 800;
+      color: #36324a;
+      font-size: 0.92rem;
+      padding-bottom: 6px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover { border-bottom-color: var(--pink); color: var(--pink); }
+
+    .order-now {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--pink);
+      color: white;
+      text-decoration: none;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      margin-top: 14px;
+      background: linear-gradient(180deg, #fff4f8 0%, #fff 100%);
+      border-radius: 30px;
+      padding: 24px 18px 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid #f4d6e0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(280px, 1.35fr) minmax(220px, 1fr);
+      gap: 18px;
+      align-items: end;
+    }
+
+    .drink-art {
+      width: 100%;
+      height: 350px;
+      display: block;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.10));
+    }
+
+    .main-hero {
+      text-align: center;
+      padding: 10px 10px 0;
+    }
+
+    .main-hero .kicker {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #333;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .main-hero h1 {
+      margin: 0;
+      line-height: 0.92;
+      font-size: clamp(3rem, 7vw, 5.9rem);
+      color: var(--pink);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.7);
+    }
+
+    .main-hero h1 span {
+      display: block;
+      color: var(--purple);
+      font-style: normal;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .main-hero .tagline {
+      margin: 10px 0 18px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .benefit {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      text-align: left;
+      border-left: 1px solid #f3d6e0;
+      padding-left: 14px;
+    }
+
+    .benefit:first-child { border-left: 0; padding-left: 0; }
+
+    .icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 1.15rem;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .icon-gold { background: #f4b21f; }
+    .icon-pink { background: #ff2f6d; }
+    .icon-green { background: #5ca62d; }
+
+    .benefit h3 {
+      margin: 0 0 4px;
+      color: var(--pink);
+      font-size: 1rem;
+    }
+
+    .benefit p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #36323e;
+      font-weight: 600;
+    }
+
+    section {
+      margin-top: 18px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid #f4d9e1;
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: 0 10px 24px rgba(76, 32, 201, 0.05);
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      text-align: center;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      color: var(--pink);
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .section-subtitle {
+      margin: 0 0 18px;
+      text-align: center;
+      color: var(--purple);
+      font-weight: 900;
+      letter-spacing: 0.8px;
+    }
+
+    .drink-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .drink-card {
+      position: relative;
+      background: white;
+      border: 1px solid #f4d6e0;
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 220px;
+      overflow: hidden;
+    }
+
+    .drink-card h3 {
+      margin: 0 0 10px;
+      color: var(--pink);
+      font-size: 1rem;
+    }
+
+    .drink-card ul {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.65;
+      font-size: 0.92rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #f3bfd0, transparent);
+      margin: 20px 0;
+    }
+
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .flavor-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #f1d2dc;
+      border-radius: 12px;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(255,47,109,0.04);
+    }
+
+    .flavor-note {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--purple);
+      font-weight: 800;
+    }
+
+    .order-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .order-card,
+    .summary-card {
+      background: white;
+      border: 1px solid #f4d6e0;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .order-header {
+      margin: 0 0 14px;
+      color: var(--purple);
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-row { margin-bottom: 12px; }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 800;
+      color: #2f2a37;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d9d3dd;
+      border-radius: 12px;
+      font: inherit;
+      background: #fff;
+    }
+
+    textarea { min-height: 105px; resize: vertical; }
+    .hidden { display: none; }
+
+    .price-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .price-box {
+      border: 1px solid #f1d3df;
+      background: linear-gradient(180deg, #fff6fa, #fff);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 900;
+      color: var(--purple);
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--pink);
+      color: white;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-card h3 {
+      margin: 0 0 12px;
+      color: var(--purple);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-box {
+      border: 1px dashed #f2abc0;
+      border-radius: 16px;
+      padding: 16px;
+      background: linear-gradient(180deg, #fff4f8, #ffffff);
+      white-space: pre-wrap;
+      line-height: 1.6;
+      min-height: 180px;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .footer-pill {
+      text-align: center;
+      background: linear-gradient(180deg, #7a36c8, #4b20c9);
+      color: white;
+      border-radius: 14px;
+      padding: 12px;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .drink-entry {
+      border: 1px solid #ead8e4;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #fff9fc, #ffffff);
+    }
+
+    .drink-entry h4 {
+      margin: 0 0 12px;
+      color: var(--pink);
+      font-size: 1.05rem;
+    }
+
+    .mode-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      border: 1px solid #e3d8e6;
+      background: white;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .mode-btn.active {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 2px rgba(255,47,109,0.08) inset;
+    }
+
+    .mode-btn span { display: block; font-weight: 600; color: #444; margin-top: 4px; font-size: 0.88rem; }
+
+    .drink-fields.hidden { display: none; }
+
+    .small-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 10px 10px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .drink-art { display: none; }
+      .benefits { grid-template-columns: 1fr; }
+      .benefit { border-left: 0; padding-left: 0; }
+      .order-wrap { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav { justify-content: center; }
+      .nav-links { gap: 12px; }
+      .price-bar, .footer-note, .mode-row { grid-template-columns: 1fr; }
+      section { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top" aria-label="Tea'd Up Loaded Tea home">
+        <span class="top">Tea'd Up</span>
+        <span class="bottom">LOADED TEA</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#top">HOME</a>
+        <a href="#menu">MENU</a>
+        <a href="#order">ORDER</a>
+        <a href="#about">ABOUT</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+      <a class="order-now" href="#order">🛒 ORDER NOW</a>
+    </div>
+  </header>
+
+  <div class="site-wrap" id="top">
+    <section class="hero">
+      <div class="hero-grid">
+        <svg class="drink-art" viewBox="0 0 320 360" aria-label="Loaded tea image">
+          <defs>
+            <linearGradient id="cupRed" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#ff3b4d" />
+              <stop offset="100%" stop-color="#ff7d7b" />
+            </linearGradient>
+            <linearGradient id="cupGlow" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="160" cy="325" rx="92" ry="18" fill="#c02652" fill-opacity="0.15" />
+          <path d="M98 70 C98 50, 222 50, 222 70 L208 286 C206 304, 114 304, 112 286 Z" fill="url(#cupRed)" />
+          <path d="M108 86 C108 74, 212 74, 212 86 L201 277 C200 290, 120 290, 119 277 Z" fill="#ff6070" />
+          <path d="M117 96 C117 87, 203 87, 203 96 L195 271 C194 281, 126 281, 125 271 Z" fill="#ff7d84" />
+          <path d="M98 70 C98 50, 222 50, 222 70" fill="none" stroke="#fff" stroke-width="6" opacity="0.5"/>
+          <rect x="112" y="0" width="10" height="96" rx="5" fill="#ff4e83" transform="rotate(-18 112 0) translate(-20 10)"/>
+          <circle cx="76" cy="62" r="24" fill="#ff3d58" />
+          <circle cx="44" cy="84" r="18" fill="#ffd4dd" />
+          <circle cx="272" cy="70" r="20" fill="#ffd64d" />
+          <circle cx="255" cy="96" r="14" fill="#ffb347" />
+          <circle cx="62" cy="115" r="16" fill="#5fbf3a" />
+          <path d="M113 84 H207" stroke="white" stroke-width="16" stroke-linecap="round" opacity="0.2"/>
+          <path d="M125 100 C128 96, 166 96, 197 104" stroke="url(#cupGlow)" stroke-width="18" stroke-linecap="round" opacity="0.65"/>
+          <text x="160" y="208" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#fff">Tea'd Up</text>
+          <text x="160" y="236" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="800" fill="#fff" letter-spacing="2">LOADED TEA</text>
+        </svg>
+
+        <div class="main-hero">
+          <div class="kicker">MORE THAN JUST TEA — FUEL FOR YOUR BODY!</div>
+          <h1>Tea'd Up <span>LOADED TEA</span></h1>
+          <div class="tagline">Made-to-order loaded teas in South Carolina</div>
+
+          <div class="benefits">
+            <div class="benefit">
+              <div class="icon-circle icon-gold">⚡</div>
+              <div>
+                <h3>ENERGY</h3>
+                <p>Natural energy boost to keep you going</p>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="icon-circle icon-pink">💧</div>
+              <div>
+                <h3>COLLAGEN</h3>
+                <p>Supports healthy skin, hair, and stronger nails</p>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="icon-circle icon-green">🌿</div>
+              <div>
+                <h3>VITAMINS</h3>
+                <p>Packed with essential vitamins to support wellness</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <svg class="drink-art" viewBox="0 0 320 360" aria-label="Loaded tea image">
+          <defs>
+            <linearGradient id="cupPurple" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#8a2be2" />
+              <stop offset="100%" stop-color="#e940a8" />
+            </linearGradient>
+            <linearGradient id="cupBlue" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#4b2ad1" />
+              <stop offset="100%" stop-color="#12c2e9" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="160" cy="325" rx="92" ry="18" fill="#4820b0" fill-opacity="0.15" />
+          <path d="M98 70 C98 50, 222 50, 222 70 L208 286 C206 304, 114 304, 112 286 Z" fill="url(#cupPurple)" />
+          <path d="M108 86 C108 74, 212 74, 212 86 L201 277 C200 290, 120 290, 119 277 Z" fill="url(#cupBlue)" />
+          <path d="M117 96 C117 87, 203 87, 203 96 L195 271 C194 281, 126 281, 125 271 Z" fill="#6c4af2" />
+          <path d="M98 70 C98 50, 222 50, 222 70" fill="none" stroke="#fff" stroke-width="6" opacity="0.5"/>
+          <rect x="160" y="0" width="10" height="96" rx="5" fill="#ff4e83" transform="rotate(18 160 0) translate(0 12)"/>
+          <circle cx="76" cy="70" r="20" fill="#ffd64d" />
+          <circle cx="48" cy="98" r="16" fill="#ff3d58" />
+          <circle cx="262" cy="82" r="24" fill="#ff4ed6" />
+          <circle cx="274" cy="112" r="14" fill="#6ef0b4" />
+          <path d="M113 84 H207" stroke="white" stroke-width="16" stroke-linecap="round" opacity="0.2"/>
+          <text x="160" y="208" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#fff">Tea'd Up</text>
+          <text x="160" y="236" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="800" fill="#fff" letter-spacing="2">LOADED TEA</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="menu">
+      <h2 class="section-title">SIGNATURE DRINKS</h2>
+      <p class="section-subtitle">CHOOSE A FAVORITE OR BUILD YOUR OWN!</p>
+
+      <div class="drink-grid">
+        <article class="drink-card">
+          <h3>🌴 TROPICAL & BEACHY</h3>
+          <ul>
+            <li><strong>Pineapple Paradise</strong><br />Pineapple, Mango, Piña Colada</li>
+            <li><strong>Island Escape</strong><br />Peach, Pineapple, Mango</li>
+            <li><strong>Beach Bum</strong><br />Banana, Piña Colada</li>
+            <li><strong>Palm Tree Punch</strong><br />Fruit Punch, Pineapple, Orange</li>
+            <li><strong>Tropical Sunrise</strong><br />Piña Colada, Strawberry</li>
+          </ul>
+        </article>
+
+        <article class="drink-card">
+          <h3>🧜 MERMAID & UNICORN</h3>
+          <ul>
+            <li><strong>Mermaid Lagoon</strong><br />Mermaid, Blue Raspberry, Lime</li>
+            <li><strong>Unicorn Splash</strong><br />Unicorn, Pink Lemonade, Strawberry</li>
+            <li><strong>Rainbow Reef</strong><br />Mermaid, Unicorn, Pineapple</li>
+            <li><strong>Mermaid Magic</strong><br />Mermaid, Pineapple, Blue Raspberry</li>
+            <li><strong>Mermaid Vibes</strong><br />Mermaid, Blue Raspberry, Lime</li>
+          </ul>
+        </article>
+
+        <article class="drink-card">
+          <h3>🍓 BERRY FAVORITES</h3>
+          <ul>
+            <li><strong>Berry Bomb</strong><br />Strawberry, Blue Raspberry, Cherry</li>
+            <li><strong>Pink Explosion</strong><br />Pink Starburst, Strawberry, Pink Lemonade</li>
+            <li><strong>Summer Berry</strong><br />Strawberry, Watermelon, Strawberry</li>
+            <li><strong>Daiquiri Dream</strong><br />Strawberry daiquiri, strawberry, pineapple</li>
+            <li><strong>Berry Paradise</strong><br />Strawberry, Pineapple, Mango</li>
+          </ul>
+        </article>
+
+        <article class="drink-card">
+          <h3>🍊 CITRUS DRINKS</h3>
+          <ul>
+            <li><strong>Citrus Splash</strong><br />Lemonade, Lime, Orange</li>
+            <li><strong>Sunshine Squeeze</strong><br />Orange, Lemonade, Pineapple</li>
+            <li><strong>Pink Sunshine</strong><br />Pink Lemonade, Orange, Strawberry</li>
+            <li><strong>Lemon Lime Twist</strong><br />Lemonade, Lime</li>
+            <li><strong>Golden Hour</strong><br />Peach, Orange, Lemonade</li>
+          </ul>
+        </article>
+
+        <article class="drink-card">
+          <h3>🍏 TART & SOUR</h3>
+          <ul>
+            <li><strong>Green Machine</strong><br />Green Apple, Lime, Lemonade</li>
+            <li><strong>Sour Mermaid</strong><br />Green Apple, Mermaid, Lime</li>
+            <li><strong>Apple Blast</strong><br />Green Apple, Blue Raspberry</li>
+            <li><strong>Tropical Tart</strong><br />Green Apple, Pineapple, Mango</li>
+            <li><strong>Citrus Wave</strong><br />Orange, Lime, Pineapple</li>
+          </ul>
+        </article>
+
+        <article class="drink-card">
+          <h3>🍭 CANDY-INSPIRED</h3>
+          <ul>
+            <li><strong>Pink Starburst Punch</strong><br />Pink Starburst, Fruit Punch</li>
+            <li><strong>Cherry Bomb</strong><br />Cherry, Fruit Punch, Lime</li>
+            <li><strong>Cotton Candy Crush</strong><br />Cotton Candy, Pink Starburst</li>
+            <li><strong>Candy Store</strong><br />Cotton Candy, Unicorn, Cherry</li>
+            <li><strong>Rocket Pop</strong><br />Cherry, Blue Raspberry, Lemonade</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="menu-divider"></div>
+
+      <h2 class="section-title">ALL FLAVORS</h2>
+      <p class="section-subtitle">BUILD YOUR OWN FLAVOR MIX • FIRST 3 FLAVORS INCLUDED, THEN 50¢ FOR EACH EXTRA FLAVOR</p>
+
+      <div class="flavor-grid">
+        <div class="flavor-pill">🍌 Banana</div>
+        <div class="flavor-pill">🍋 Lime</div>
+        <div class="flavor-pill">🍑 Peach</div>
+        <div class="flavor-pill">🦄 Unicorn</div>
+        <div class="flavor-pill">🍬 Cotton Candy</div>
+        <div class="flavor-pill">🐚 Mermaid</div>
+        <div class="flavor-pill">🍓 Strawberry Daiquiri</div>
+        <div class="flavor-pill">🥥 Piña Colada</div>
+        <div class="flavor-pill">🍸 Margarita</div>
+        <div class="flavor-pill">🍓 Strawberry</div>
+        <div class="flavor-pill">💗 Pink Lemonade</div>
+        <div class="flavor-pill">🍏 Green Apple</div>
+        <div class="flavor-pill">🍋 Lemonade</div>
+        <div class="flavor-pill">🍹 Fruit Punch</div>
+        <div class="flavor-pill">💙 Blue Raspberry</div>
+        <div class="flavor-pill">🍊 Orange</div>
+        <div class="flavor-pill">🥭 Mango</div>
+        <div class="flavor-pill">🍒 Cherry</div>
+        <div class="flavor-pill">🍇 Grape</div>
+        <div class="flavor-pill">⭐ Pink Starburst</div>
+        <div class="flavor-pill">🍍 Pineapple</div>
+        <div class="flavor-pill">🍉 Strawberry Watermelon</div>
+      </div>
+      <div class="flavor-note">These are shown for your customers to see. They can choose their custom flavors in the order form below.</div>
+    </section>
+
+    <section id="order">
+      <h2 class="section-title">ORDER YOUR DRINK</h2>
+      <p class="section-subtitle">MAKE ONE CHECKOUT FOR MULTIPLE DRINKS</p>
+
+      <div class="order-wrap">
+        <form class="order-card" id="orderForm">
+          <div class="order-header">🧋 ORDER YOUR DRINKS</div>
+
+          <div class="form-row">
+            <label for="drinkCount">How many drinks do you want?</label>
+            <select id="drinkCount">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+            </select>
+          </div>
+
+          <div id="drinkEntries"></div>
+
+          <div class="form-row">
+            <label for="name">Full Name</label>
+            <input id="name" type="text" placeholder="Your name" required />
+          </div>
+
+          <div class="form-row">
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="tel" placeholder="(123) 456-7890" required />
+          </div>
+
+          <div class="form-row">
+            <label for="email">Email Address</label>
+            <input id="email" type="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-row">
+            <label for="pickup">Order Type</label>
+            <select id="pickup" required>
+              <option value="">Choose one</option>
+              <option>Pickup</option>
+              <option>Delivery</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="notes">Additional Notes (Optional)</label>
+            <textarea id="notes" placeholder="Any special requests?"></textarea>
+          </div>
+
+          <div class="price-bar">
+            <div class="price-box">32 OZ<br />$6.00 EACH</div>
+            <div class="price-box">EXTRA FLAVORS<br />50¢ AFTER 3</div>
+          </div>
+
+          <button class="submit-btn" type="submit">SUBMIT ORDER</button>
+          <div class="small-note">One checkout for all drinks. Build each drink below, then submit once.</div>
+        </form>
+
+        <aside class="summary-card">
+          <h3>🧾 YOUR DRINK SUMMARY</h3>
+          <div class="summary-box" id="summaryBox">Your order details will appear here as you make your selections.</div>
+          <div class="footer-note">
+            <div class="footer-pill">MADE TO ORDER WITH LOVE</div>
+            <div class="footer-pill">ONLINE ORDERS ONLY</div>
+            <div class="footer-pill">SOUTH CAROLINA</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">ABOUT</h2>
+      <p class="section-subtitle">Fresh, colorful loaded teas made for custom orders online.</p>
+      <div class="drink-grid">
+        <article class="drink-card">
+          <h3>WHY TEA'D UP?</h3>
+          <ul>
+            <li>Made-to-order drinks</li>
+            <li>Bright, fun flavors</li>
+            <li>Perfect for online ordering</li>
+          </ul>
+        </article>
+        <article class="drink-card" id="faq">
+          <h3>FAQ</h3>
+          <ul>
+            <li>Orders are previewed on the site.</li>
+            <li>You can choose a signature drink or build your own.</li>
+            <li>Custom drinks can include up to 5 flavors.</li>
+          </ul>
+        </article>
+        <article class="drink-card" id="contact">
+          <h3>CONTACT</h3>
+          <ul>
+            <li>South Carolina</li>
+            <li>Add your Instagram later</li>
+            <li>Add your email or phone later</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <footer>Tea'd Up Loaded Tea • South Carolina • Made to Order Online</footer>
+
+  <script>
+    const drinkCount = document.getElementById('drinkCount');
+    const drinkEntries = document.getElementById('drinkEntries');
+    const orderForm = document.getElementById('orderForm');
+    const summaryBox = document.getElementById('summaryBox');
+    const nameInput = document.getElementById('name');
+    const phoneInput = document.getElementById('phone');
+    const emailInput = document.getElementById('email');
+    const pickupSelect = document.getElementById('pickup');
+    const notesInput = document.getElementById('notes');
+
+    const flavorOptions = [
+      'Pineapple','Strawberry','Mango','Peach','Banana','Lime','Orange','Blue Raspberry',
+      'Green Apple','Cherry','Grape','Fruit Punch','Pink Lemonade','Lemonade','Cotton Candy',
+      'Mermaid','Unicorn','Pink Starburst','Strawberry Daiquiri','Piña Colada','Margarita',
+      'Watermelon','Lemon Lime','Cherry Lime'
+    ];
+
+    const signatureDrinks = [
+      'Island Escape','Unicorn Splash','Berry Bomb','Pink Explosion','Mermaid Lagoon','Rocket Pop',
+      'Pineapple Paradise','Beach Bum','Palm Tree Punch','Tropical Sunrise','Rainbow Reef',
+      'Mermaid Magic','Mermaid Vibes','Summer Berry','Daiquiri Dream','Berry Paradise',
+      'Citrus Splash','Sunshine Squeeze','Pink Sunshine','Lemon Lime Twist','Golden Hour',
+      'Green Machine','Sour Mermaid','Apple Blast','Tropical Tart','Citrus Wave',
+      'Pink Starburst Punch','Cherry Bomb','Cotton Candy Crush','Candy Store'
+    ];
+
+    const drinkLayouts = [1, 2, 3, 4, 5];
+    const flavorFieldsByDrink = [];
+
+    function createDrinkEntry(index) {
+      const el = document.createElement('div');
+      el.className = 'drink-entry';
+      el.dataset.index = String(index);
+      el.innerHTML = `
+        <h4>Drink ${index}</h4>
+        <div class="mode-row">
+          <button type="button" class="mode-btn active" data-mode="signature">Signature Drink<span>Pick one from the menu</span></button>
+          <button type="button" class="mode-btn" data-mode="custom">Build Your Own<span>Choose up to 5 flavors</span></button>
+        </div>
+
+        <div class="drink-fields">
+          <div class="form-row signature-wrap">
+            <label>Choose a Signature Drink</label>
+            <select class="signature-select">
+              <option value="">-- Choose a drink --</option>
+              ${signatureDrinks.map(d => `<option>${d}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="custom-wrap hidden">
+            <div class="form-row">
+              <label>Flavor 1</label>
+              <select class="custom-flavor">
+                <option value="">Choose a flavor</option>
+                ${flavorOptions.map(f => `<option>${f}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Flavor 2</label>
+              <select class="custom-flavor">
+                <option value="">Optional</option>
+                ${flavorOptions.map(f => `<option>${f}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Flavor 3</label>
+              <select class="custom-flavor">
+                <option value="">Optional</option>
+                ${flavorOptions.map(f => `<option>${f}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-row">
+              <label style="display:flex; align-items:center; gap:10px; margin-bottom:0;">
+                <input type="checkbox" class="extra-toggle" style="width:auto;" />
+                Add more flavors up to 5 (+$0.50 each)
+              </label>
+            </div>
+            <div class="extra-wrap hidden">
+              <div class="form-row">
+                <label>Flavor 4 (+$0.50)</label>
+                <select class="custom-flavor">
+                  <option value="">Optional</option>
+                  ${flavorOptions.map(f => `<option>${f}</option>`).join('')}
+                </select>
+              </div>
+              <div class="form-row">
+                <label>Flavor 5 (+$0.50)</label>
+                <select class="custom-flavor">
+                  <option value="">Optional</option>
+                  ${flavorOptions.map(f => `<option>${f}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      return el;
+    }
+
+    function renderDrinkEntries() {
+      const count = parseInt(drinkCount.value, 10);
+      drinkEntries.innerHTML = '';
+      flavorFieldsByDrink.length = 0;
+
+      for (let i = 1; i <= count; i++) {
+        const entry = createDrinkEntry(i);
+        drinkEntries.appendChild(entry);
+
+        const modeButtons = entry.querySelectorAll('.mode-btn');
+        const signatureWrap = entry.querySelector('.signature-wrap');
+        const customWrap = entry.querySelector('.custom-wrap');
+        const extraToggle = entry.querySelector('.extra-toggle');
+        const extraWrap = entry.querySelector('.extra-wrap');
+        const signatureSelect = entry.querySelector('.signature-select');
+        const customFlavors = Array.from(entry.querySelectorAll('.custom-flavor'));
+
+        flavorFieldsByDrink.push({
+          entry, modeButtons, signatureWrap, customWrap, extraToggle, extraWrap, signatureSelect, customFlavors
+        });
+
+        modeButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mode = btn.dataset.mode;
+            modeButtons.forEach(b => b.classList.toggle('active', b === btn));
+            signatureWrap.classList.toggle('hidden', mode !== 'signature');
+            customWrap.classList.toggle('hidden', mode !== 'custom');
+            updateSummary();
+          });
+        });
+
+        extraToggle.addEventListener('change', () => {
+          extraWrap.classList.toggle('hidden', !extraToggle.checked);
+          updateSummary();
+        });
+
+        [signatureSelect, ...customFlavors].forEach(el => {
+          el.addEventListener('input', updateSummary);
+          el.addEventListener('change', updateSummary);
+        });
+      }
+
+      updateSummary();
+    }
+
+    function getDrinkData(entryObj) {
+      const mode = entryObj.modeButtons[0].classList.contains('active') ? 'signature' : 'custom';
+      if (mode === 'signature') {
+        return {
+          mode,
+          label: entryObj.signatureSelect.value || 'No signature drink selected',
+          total: entryObj.signatureSelect.value ? 6 : 0,
+          extraCount: 0,
+        };
+      }
+
+      const flavors = entryObj.customFlavors.map(s => s.value).filter(Boolean);
+      const extraCount = Math.max(0, flavors.length - 3);
+      const total = 6 + (extraCount * 0.5);
+      return {
+        mode,
+        label: flavors.length ? flavors.join(', ') : 'No flavors selected',
+        total,
+        extraCount,
+      };
+    }
+
+    function updateSummary() {
+      const drinkSummaries = flavorFieldsByDrink.map(getDrinkData);
+      const drinksText = drinkSummaries.map((d, idx) => {
+        const drinkNum = idx + 1;
+        const flavorNote = d.mode === 'custom'
+          ? ` (extra flavors: ${d.extraCount})`
+          : '';
+        return `Drink ${drinkNum}: ${d.mode === 'signature' ? 'Signature' : 'Custom'}\n${d.label}${flavorNote}\nPrice: $${d.total.toFixed(2)}`;
+      }).join('\n\n');
+
+      const grandTotal = drinkSummaries.reduce((sum, d) => sum + d.total, 0);
+      const notes = notesInput.value || 'None';
+
+      summaryBox.textContent =
+        `${drinksText || 'No drinks added yet.'}\n\n` +
+        `Name: ${nameInput.value || 'Not entered'}\n` +
+        `Phone: ${phoneInput.value || 'Not entered'}\n` +
+        `Email: ${emailInput.value || 'Not entered'}\n` +
+        `Pickup/Delivery: ${pickupSelect.value || 'Not selected'}\n` +
+        `Notes: ${notes}\n\n` +
+        `Total Drinks: ${drinkSummaries.length}\n` +
+        `Grand Total: $${grandTotal.toFixed(2)}`;
+    }
+
+    drinkCount.addEventListener('change', renderDrinkEntries);
+    [nameInput, phoneInput, emailInput, pickupSelect, notesInput].forEach(el => {
+      el.addEventListener('input', updateSummary);
+      el.addEventListener('change', updateSummary);
+    });
+
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      updateSummary();
+      summaryBox.textContent = summaryBox.textContent + '\n\nPreview saved. Connect this form to email or Google Forms next.';
+    });
+
+    renderDrinkEntries();
+    updateSummary();
+  </script>
+</body>
+</html>
