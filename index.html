@@ -472,6 +472,20 @@
       line-height: 1.5;
     }
 
+    .checkout-summary {
+      border: 1px dashed #e5cad4;
+      border-radius: 16px;
+      background: #fff;
+      padding: 14px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #4a4053;
+    }
+
+    .checkout-summary strong {
+      color: var(--purple);
+    }
+
     footer {
       text-align: center;
       padding: 26px 10px 10px;
@@ -712,12 +726,18 @@
       <p class="section-subtitle">MAKE ONE CHECKOUT FOR MULTIPLE DRINKS</p>
 
       <div class="order-wrap">
-        <form class="order-card" id="orderForm">
+        <form class="order-card" id="orderForm" action="https://formsubmit.co/teaduploadedtea@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New Tea'd Up order!" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <textarea id="orderSummary" name="order_summary" hidden></textarea>
+          <input type="hidden" id="replyTo" name="_replyto" />
+
           <div class="order-header">🧋 ORDER YOUR DRINKS</div>
 
           <div class="form-row">
             <label for="drinkCount">How many drinks do you want?</label>
-            <select id="drinkCount">
+            <select id="drinkCount" name="drink_count">
               <option>1</option>
               <option>2</option>
               <option>3</option>
@@ -730,22 +750,22 @@
 
           <div class="form-row">
             <label for="name">Full Name</label>
-            <input id="name" type="text" placeholder="Your name" required />
+            <input id="name" name="customer_name" type="text" placeholder="Your name" required />
           </div>
 
           <div class="form-row">
             <label for="phone">Phone Number</label>
-            <input id="phone" type="tel" placeholder="(123) 456-7890" required />
+            <input id="phone" name="customer_phone" type="tel" placeholder="(123) 456-7890" required />
           </div>
 
           <div class="form-row">
             <label for="email">Email Address</label>
-            <input id="email" type="email" placeholder="you@example.com" required />
+            <input id="email" name="customer_email" type="email" placeholder="you@example.com" required />
           </div>
 
           <div class="form-row">
             <label for="pickup">Order Type</label>
-            <select id="pickup" required>
+            <select id="pickup" name="pickup_type" required>
               <option value="">Choose one</option>
               <option>Pickup</option>
               <option>Delivery</option>
@@ -754,7 +774,7 @@
 
           <div class="form-row">
             <label for="notes">Additional Notes (Optional)</label>
-            <textarea id="notes" placeholder="Any special requests?"></textarea>
+            <textarea id="notes" name="customer_notes" placeholder="Any special requests?"></textarea>
           </div>
 
           <div class="price-bar">
@@ -793,7 +813,7 @@
         <article class="drink-card" id="faq">
           <h3>FAQ</h3>
           <ul>
-            <li>Orders are previewed on the site.</li>
+            <li>Orders are emailed to us after submit.</li>
             <li>You can choose a signature drink or build your own.</li>
             <li>Custom drinks can include up to 5 flavors.</li>
           </ul>
@@ -802,8 +822,8 @@
           <h3>CONTACT</h3>
           <ul>
             <li>South Carolina</li>
-            <li>Add your Instagram later</li>
-            <li>Add your email or phone later</li>
+            <li>teaduploadedtea@gmail.com</li>
+            <li>Add your phone or Instagram later</li>
           </ul>
         </article>
       </div>
@@ -817,6 +837,9 @@
     const drinkEntries = document.getElementById('drinkEntries');
     const orderForm = document.getElementById('orderForm');
     const summaryBox = document.getElementById('summaryBox');
+    const orderSummary = document.getElementById('orderSummary');
+    const replyTo = document.getElementById('replyTo');
+
     const nameInput = document.getElementById('name');
     const phoneInput = document.getElementById('phone');
     const emailInput = document.getElementById('email');
@@ -839,7 +862,6 @@
       'Pink Starburst Punch','Cherry Bomb','Cotton Candy Crush','Candy Store'
     ];
 
-    const drinkLayouts = [1, 2, 3, 4, 5];
     const flavorFieldsByDrink = [];
 
     function createDrinkEntry(index) {
@@ -930,16 +952,29 @@
         const customFlavors = Array.from(entry.querySelectorAll('.custom-flavor'));
 
         flavorFieldsByDrink.push({
-          entry, modeButtons, signatureWrap, customWrap, extraToggle, extraWrap, signatureSelect, customFlavors
+          entry,
+          modeButtons,
+          signatureWrap,
+          customWrap,
+          extraToggle,
+          extraWrap,
+          signatureSelect,
+          customFlavors
         });
+
+        function setEntryMode(mode) {
+          modeButtons.forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+          signatureWrap.classList.toggle('hidden', mode !== 'signature');
+          customWrap.classList.toggle('hidden', mode !== 'custom');
+          signatureSelect.required = mode === 'signature';
+          customFlavors[0].required = mode === 'custom';
+          customFlavors.slice(1).forEach(f => f.required = false);
+          updateSummary();
+        }
 
         modeButtons.forEach(btn => {
           btn.addEventListener('click', () => {
-            const mode = btn.dataset.mode;
-            modeButtons.forEach(b => b.classList.toggle('active', b === btn));
-            signatureWrap.classList.toggle('hidden', mode !== 'signature');
-            customWrap.classList.toggle('hidden', mode !== 'custom');
-            updateSummary();
+            setEntryMode(btn.dataset.mode);
           });
         });
 
@@ -952,6 +987,8 @@
           el.addEventListener('input', updateSummary);
           el.addEventListener('change', updateSummary);
         });
+
+        setEntryMode('signature');
       }
 
       updateSummary();
@@ -959,10 +996,12 @@
 
     function getDrinkData(entryObj) {
       const mode = entryObj.modeButtons[0].classList.contains('active') ? 'signature' : 'custom';
+
       if (mode === 'signature') {
+        const label = entryObj.signatureSelect.value || 'No signature drink selected';
         return {
           mode,
-          label: entryObj.signatureSelect.value || 'No signature drink selected',
+          label,
           total: entryObj.signatureSelect.value ? 6 : 0,
           extraCount: 0,
         };
@@ -970,7 +1009,8 @@
 
       const flavors = entryObj.customFlavors.map(s => s.value).filter(Boolean);
       const extraCount = Math.max(0, flavors.length - 3);
-      const total = 6 + (extraCount * 0.5);
+      const total = flavors.length ? 6 + (extraCount * 0.5) : 0;
+
       return {
         mode,
         label: flavors.length ? flavors.join(', ') : 'No flavors selected',
@@ -980,6 +1020,8 @@
     }
 
     function updateSummary() {
+      replyTo.value = emailInput.value.trim();
+
       const drinkSummaries = flavorFieldsByDrink.map(getDrinkData);
       const drinksText = drinkSummaries.map((d, idx) => {
         const drinkNum = idx + 1;
@@ -992,7 +1034,7 @@
       const grandTotal = drinkSummaries.reduce((sum, d) => sum + d.total, 0);
       const notes = notesInput.value || 'None';
 
-      summaryBox.textContent =
+      const summaryText =
         `${drinksText || 'No drinks added yet.'}\n\n` +
         `Name: ${nameInput.value || 'Not entered'}\n` +
         `Phone: ${phoneInput.value || 'Not entered'}\n` +
@@ -1001,18 +1043,20 @@
         `Notes: ${notes}\n\n` +
         `Total Drinks: ${drinkSummaries.length}\n` +
         `Grand Total: $${grandTotal.toFixed(2)}`;
+
+      summaryBox.textContent = summaryText;
+      orderSummary.value = summaryText;
     }
 
     drinkCount.addEventListener('change', renderDrinkEntries);
+
     [nameInput, phoneInput, emailInput, pickupSelect, notesInput].forEach(el => {
       el.addEventListener('input', updateSummary);
       el.addEventListener('change', updateSummary);
     });
 
-    orderForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+    orderForm.addEventListener('submit', () => {
       updateSummary();
-      summaryBox.textContent = summaryBox.textContent + '\n\nPreview saved. Connect this form to email or Google Forms next.';
     });
 
     renderDrinkEntries();
